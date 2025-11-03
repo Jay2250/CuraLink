@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuraLink | Add Publication</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #007bff;
+            --primary-light: #5ab0ff;
+            --bg: #f8faff;
+            --card-bg: #ffffff;
+            --text-dark: #222;
+            --text-light: #555;
+            --radius: 12px;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            padding: 40px 50px;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            font-size: 0.95rem;
+        }
+
+        input,
+        textarea {
+            margin-top: 6px;
+            padding: 12px;
+            border: 1.5px solid #ddd;
+            border-radius: var(--radius);
+            outline: none;
+            font-size: 0.95rem;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            padding: 14px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 123, 255, 0.25);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧠 Add Publication</h1>
+        <form method="post">
+            <label>Title:
+                <input type="text" name="title" placeholder="e.g. AI-Assisted Drug Discovery" required>
+            </label>
+
+            <label>Abstract:
+                <textarea name="abstract" rows="4" placeholder="Briefly describe the publication..."></textarea>
+            </label>
+
+            <label>URL:
+                <input type="url" name="url" placeholder="https://example.com/publication">
+            </label>
+
+            <label>Keywords:
+                <input type="text" name="keywords" placeholder="e.g. AI, Drug Discovery, Healthcare">
+            </label>
+
+            <button type="submit">Publish 🚀</button>
+        </form>
+
+        <a class="back-link" href="/dashboard">⬅ Back to Dashboard</a>
+    </div>
+</body>
+
+</html>

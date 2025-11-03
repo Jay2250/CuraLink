@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuraLink | Add Expert</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --frost: rgba(255, 255, 255, 0.25);
+            --ice-blue: #d8f0ff;
+            --frozen-border: rgba(255, 255, 255, 0.4);
+            --frozen-shadow: rgba(173, 216, 230, 0.3);
+            --primary: #00bfff;
+            --hover: #5edfff;
+            --bg: linear-gradient(135deg, #e0f7ff, #b8dfff, #f0fcff);
+            --text-dark: #0a2a43;
+            --text-light: #6b8a99;
+            --radius: 14px;
+            --blur: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg);
+            backdrop-filter: blur(6px);
+            overflow: hidden;
+            color: var(--text-dark);
+        }
+
+        .frosted-card {
+            background: var(--frost);
+            border-radius: var(--radius);
+            box-shadow: 0 8px 30px var(--frozen-shadow);
+            backdrop-filter: blur(var(--blur));
+            -webkit-backdrop-filter: blur(var(--blur));
+            border: 1px solid var(--frozen-border);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 45px;
+            animation: driftIn 0.8s ease-out;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.9rem;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        label {
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            color: var(--text-dark);
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.6);
+            outline: none;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #9bb6c4;
+        }
+
+        input:focus,
+        textarea:focus {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: var(--primary);
+            box-shadow: 0 0 12px rgba(0, 191, 255, 0.4);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: var(--hover);
+            box-shadow: 0 0 18px rgba(0, 191, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        @keyframes driftIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Floating particles (ice flakes) */
+        .flake {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translateY(110vh);
+                opacity: 0.2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Frosted Glass Card -->
+    <div class="frosted-card">
+        <h1>❄️ Add Expert</h1>
+
+        <form method="post">
+            <label>Name:
+                <input type="text" name="name" placeholder="e.g. Dr. Jane Doe" required>
+            </label>
+
+            <label>Affiliation:
+                <input type="text" name="affiliation" placeholder="e.g. Mayo Clinic">
+            </label>
+
+            <label>Specialties:
+                <input type="text" name="specialties" placeholder="e.g. Oncology, Immunology">
+            </label>
+
+            <label>Email:
+                <input type="email" name="email" placeholder="expert@example.com">
+            </label>
+
+            <label>Bio:
+                <textarea name="bio" rows="4" placeholder="Brief background of the expert..."></textarea>
+            </label>
+
+            <button type="submit">Add Expert 🧊</button>
+        </form>
+
+        <a class="back-link" href="/dashboard">⬅ Back to Dashboard</a>
+    </div>
+
+    <!-- Snow Particle Effect -->
+    <script>
+        const numFlakes = 20;
+        for (let i = 0; i < numFlakes; i++) {
+            const flake = document.createElement('div');
+            flake.classList.add('flake');
+            const size = Math.random() * 6 + 3 + 'px';
+            flake.style.width = size;
+            flake.style.height = size;
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = Math.random() * 6 + 5 + 's';
+            flake.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(flake);
+        }
+    </script>
+</body>
+
+</html>

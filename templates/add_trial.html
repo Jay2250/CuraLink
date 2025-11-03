@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Clinical Trial | CuraLink</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS for animations -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-glow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col items-center justify-center text-white p-6">
+
+    <!-- Header -->
+    <header class="w-full bg-white/10 backdrop-blur-lg text-center py-4 rounded-2xl mb-10 shadow-lg"
+        data-aos="fade-down">
+        <h1 class="text-3xl font-bold tracking-wide flex justify-center items-center gap-2">
+            <i data-lucide="flask-conical" class="w-6 h-6"></i> Add Clinical Trial
+        </h1>
+    </header>
+
+    <!-- Form Card -->
+    <div data-aos="zoom-in" class="glass p-8 rounded-2xl w-full max-w-2xl shadow-xl">
+
+        <form method="post" class="space-y-6">
+
+            <div>
+                <label class="block text-sm font-semibold mb-2" for="title">Trial Title</label>
+                <input id="title" name="title" type="text" required
+                    class="form-input w-full p-3 rounded-lg text-gray-900 border border-gray-300 focus:ring-2 focus:ring-indigo-500"
+                    placeholder="E.g., Effect of XYZ Drug on Type 2 Diabetes">
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold mb-2" for="condition">Condition</label>
+                    <input id="condition" name="condition" type="text" required
+                        class="form-input w-full p-3 rounded-lg text-gray-900 border border-gray-300 focus:ring-2 focus:ring-indigo-500"
+                        placeholder="E.g., Diabetes">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2" for="phase">Phase</label>
+                    <input id="phase" name="phase" type="text"
+                        class="form-input w-full p-3 rounded-lg text-gray-900 border border-gray-300 focus:ring-2 focus:ring-indigo-500"
+                        placeholder="E.g., Phase II">
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold mb-2" for="status">Status</label>
+                    <select id="status" name="status"
+                        class="form-input w-full p-3 rounded-lg text-gray-900 border border-gray-300 focus:ring-2 focus:ring-indigo-500">
+                        <option value="recruiting">Recruiting</option>
+                        <option value="completed">Completed</option>
+                        <option value="terminated">Terminated</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2" for="location">Location</label>
+                    <input id="location" name="location" type="text"
+                        class="form-input w-full p-3 rounded-lg text-gray-900 border border-gray-300 focus:ring-2 focus:ring-indigo-500"
+                        placeholder="E.g., AIIMS, New Delhi">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2" for="contact_email">Contact Email</label>
+                <input id="contact_email" name="contact_email" type="email"
+                    class="form-input w-full p-3 rounded-lg text-gray-900 border border-gray-300 focus:ring-2 focus:ring-indigo-500"
+                    placeholder="research@curalink.org">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2" for="summary">Trial Summary</label>
+                <textarea id="summary" name="summary" rows="4"
+                    class="form-input w-full p-3 rounded-lg text-gray-900 border border-gray-300 focus:ring-2 focus:ring-indigo-500"
+                    placeholder="Provide a concise overview of the clinical trial objectives, scope, and duration."></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2" for="created_by">Created By (User ID)</label>
+                <input id="created_by" name="created_by" type="number"
+                    class="form-input w-full p-3 rounded-lg text-gray-900 border border-gray-300 focus:ring-2 focus:ring-indigo-500"
+                    placeholder="E.g., 101">
+            </div>
+
+            <div class="pt-6 text-center">
+                <button type="submit"
+                    class="btn-glow bg-white text-indigo-700 font-semibold px-8 py-3 rounded-full hover:bg-indigo-100 transition-all">
+                    <i data-lucide="check-circle" class="inline w-5 h-5 mr-2"></i> Add Trial
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Back to Dashboard -->
+    <div class="mt-6" data-aos="fade-up">
+        <a href="/dashboard"
+            class="inline-flex items-center gap-2 text-sm text-gray-100 hover:text-yellow-300 transition-all">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-sm text-gray-200">
+        © <span id="year"></span> CuraLink — Advancing Clinical Research with AI.
+    </footer>
+
+    <script>
+        AOS.init();
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>
